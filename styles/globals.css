@@ -1,11 +1,15 @@
-/* Reset browser default spacing */
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: Inter, Arial, sans-serif;
+  background: #ffffff;
+  color: #1f3248;
 }
 
-/* Ensure children also respect box sizing */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: inherit;
 }

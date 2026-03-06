@@ -1,58 +1,27 @@
-import { useState } from 'react'
 import styles from './Header.module.css'
 
-export default function Header({ user, onOpenSignup }) {
-    const [open, setOpen] = useState(false)
-
+export default function Header() {
     return (
         <header className={styles.header}>
             <div className={styles.nav}>
-                <div className={styles.logo}>
-                    <img src="/images/logo.jpg" alt="InkWrap" />
-                    <span>InkWrap</span>
-                </div>
+                <a href="#home" className={styles.logoWrap}>
+                    <img src="/images/logo.jpg" alt="InkWrap Solutions" className={styles.logoImg} />
+                    <div className={styles.brand}>
+                        <span className={styles.brandName}>InkWrap Solutions</span>
+                        <span className={styles.brandTag}>Custom Packaging Partner</span>
+                    </div>
+                </a>
 
-                {/* Desktop links */}
                 <nav className={styles.links}>
-                    <a href="#contact">Contact Us</a>
-                    {user ? (
-                        <span className={styles.userName}>{user.name}</span>
-                    ) : (
-                        <button onClick={onOpenSignup} className={styles.btnLink}>
-                            Account / Sign up
-                        </button>
-                    )}
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#products">Products</a>
+                    <a href="#why-us">Why Us</a>
+                    <a href="#contact">Contact</a>
                 </nav>
 
-                {/* Hamburger (mobile) */}
-                <button
-                    className={styles.hamburger}
-                    onClick={() => setOpen(!open)}
-                    aria-label="Toggle menu"
-                >
-                    ☰
-                </button>
+                <a href="#contact" className={styles.cta}>Get Quote</a>
             </div>
-
-            {/* Mobile menu */}
-            {open && (
-                <div className={styles.mobileMenu}>
-                    <a href="#contact" onClick={() => setOpen(false)}>Contact Us</a>
-                    {user ? (
-                        <span className={styles.userName}>{user.name}</span>
-                    ) : (
-                        <button
-                            onClick={() => {
-                                setOpen(false)
-                                onOpenSignup()
-                            }}
-                            className={styles.btnLink}
-                        >
-                            Account / Sign up
-                        </button>
-                    )}
-                </div>
-            )}
         </header>
     )
 }
